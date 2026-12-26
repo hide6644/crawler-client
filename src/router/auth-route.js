@@ -1,7 +1,8 @@
-import store from '@/store'
+import { useAuthStore } from '@/store/auth'
 
 const ifNotAuthenticated = (to, from, next) => {
-  if (!store.getters.isAuthenticated) {
+  const authStore = useAuthStore()
+  if (!authStore.isAuthenticated) {
     next()
     return
   }
@@ -9,7 +10,8 @@ const ifNotAuthenticated = (to, from, next) => {
 }
 
 const ifAuthenticated = (to, from, next) => {
-  if (store.getters.isAuthenticated) {
+  const authStore = useAuthStore()
+  if (authStore.isAuthenticated) {
     next()
     return
   }

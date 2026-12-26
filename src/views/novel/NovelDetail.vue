@@ -1,25 +1,24 @@
 <script setup>
 import moment from 'moment'
 import { computed } from 'vue'
-import { useStore } from 'vuex'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage } from 'element-plus'
-import { NOVEL_REQUEST } from '@/store/actions/novel/detail'
+import { useNovelDetailStore } from '@/store/novel/detail'
 
-const store = useStore()
+const novelDetailStore = useNovelDetailStore()
 const router = useRouter()
 const route = useRoute()
 const { t } = useI18n()
 
-const novelSummary = computed(() => store.getters.getNovelSummary)
+const novelSummary = computed(() => novelDetailStore.getNovelSummary)
 
 function modifiedDateFormat(row) {
   return moment(row.novelChapterInfoSummary.modifiedDate).format(t('dateFormat'))
 }
 
 function detail() {
-  store.dispatch(NOVEL_REQUEST, route.params.id).catch(error => {
+  novelDetailStore.fetchNovel(route.params.id).catch(error => {
     ElMessage({
       message: error,
       grouping: true,

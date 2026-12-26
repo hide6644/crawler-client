@@ -1,11 +1,10 @@
 <script setup>
 import { reactive } from 'vue'
-import { useStore } from 'vuex'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { AUTH_REQUEST } from '@/store/actions/auth'
+import { useAuthStore } from '@/store/auth'
 
-const store = useStore()
+const authStore = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 
@@ -16,7 +15,7 @@ const state = reactive({
 
 function login() {
   const { username, password } = state
-  store.dispatch(AUTH_REQUEST, { username, password }).then(() => {
+  authStore.login({ username, password }).then(() => {
     router.push(route.query.redirect || '/')
   }).catch(error => {
     ElMessage({

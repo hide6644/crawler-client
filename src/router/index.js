@@ -9,22 +9,22 @@ const routes = [
     },
     {
       path: '/login',
-      component: () => import(/* webpackChunkName: "Login" */ '@/views/Login.vue'),
+      component: () => import('@/views/Login.vue'),
       beforeEnter: authRoute.ifNotAuthenticated
     },
     {
       path: '/signup',
-      component: () => import(/* webpackChunkName: "Signup" */ '@/views/Signup.vue'),
+      component: () => import('@/views/Signup.vue'),
       beforeEnter: authRoute.ifNotAuthenticated
     },
     {
       path: '/novel',
-      component: () => import(/* webpackChunkName: "Novel" */ '@/views/novel/NovelSearch.vue'),
+      component: () => import('@/views/novel/NovelSearch.vue'),
       beforeEnter: authRoute.ifAuthenticated
     },
     {
       path: '/novel/:id',
-      component: () => import(/* webpackChunkName: "Novel" */ '@/views/novel/NovelDetail.vue'),
+      component: () => import('@/views/novel/NovelDetail.vue'),
       beforeEnter: authRoute.ifAuthenticated
     }
 ]
