@@ -17,18 +17,17 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
-import { AUTH_LOGOUT } from '@/store/actions/auth'
+import { useAuthStore } from '@/store/auth'
 
-const store = useStore()
+const authStore = useAuthStore()
 const router = useRouter()
 
-const isAuthenticated = computed(() => store.getters.isAuthenticated)
-const authLoading = computed(() => store.state.auth.status === 'loading')
+const isAuthenticated = computed(() => authStore.isAuthenticated)
+const authLoading = computed(() => authStore.status === 'loading')
 
 function logout() {
-  store.dispatch(AUTH_LOGOUT).then(() => router.push('/login'))
+  authStore.logout().then(() => router.push('/login'))
 }
 </script>
 

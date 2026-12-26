@@ -1,4 +1,6 @@
 import axios from "axios"
+import pinia from '@/store'
+import { useAuthStore } from '@/store/auth'
 
 const baseDomain = "http://localhost:8181"
 const baseURL = `${baseDomain}/crawler-api`
@@ -13,9 +15,9 @@ const defaultOptions = {
 const instance = axios.create(defaultOptions)
 
 instance.interceptors.request.use(function (config) {
-  if (sessionStorage.getItem('crawler-client')) {
-    const token = JSON.parse(sessionStorage.getItem('crawler-client')).auth.token;
-    config.headers.Authorization = token ? 'Bearer ' + token : ''
+  const authStore = useAuthStore(pinia)
+  if (authStore.token) {
+    config.headers.Authorization = 'Bearer ' + authStore.token
   }
   return config
 })

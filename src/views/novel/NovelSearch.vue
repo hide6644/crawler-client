@@ -1,19 +1,18 @@
 <script setup>
 import { reactive, computed } from 'vue'
-import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, StarFilled, Star } from '@element-plus/icons-vue'
-import { NOVEL_SEARCH, NOVEL_UPDATE_FAV } from '@/store/actions/novel/search'
+import { useNovelSearchStore } from '@/store/novel/search'
 
-const store = useStore()
+const novelSearchStore = useNovelSearchStore()
 const router = useRouter()
 const { t } = useI18n()
 
-const searchParameter = computed(() => store.getters.getSearchParameter)
-const novelSummaryList = computed(() => store.getters.getNovelSummaryList)
-const aggregateByKeywords = computed(() => store.getters.getAggregateByKeywords)
+const searchParameter = computed(() => novelSearchStore.getSearchParameter)
+const novelSummaryList = computed(() => novelSearchStore.getNovelSummaryList)
+const aggregateByKeywords = computed(() => novelSearchStore.getAggregateByKeywords)
 
 const state = reactive({
   title: searchParameter.value.title,
@@ -23,7 +22,7 @@ const state = reactive({
 
 function search() {
   const { title, writername, description } = state
-  store.dispatch(NOVEL_SEARCH, { title, writername, description }).catch(error => {
+  novelSearchStore.search({ title, writername, description }).catch(error => {
     ElMessage({
       message: error,
       grouping: true,
@@ -33,7 +32,7 @@ function search() {
 }
 
 function handleFavorite(novelId, favorite) {
-  store.dispatch(NOVEL_UPDATE_FAV, { novelId, favorite }).catch(error => {
+  novelSearchStore.updateFavorite({ novelId, favorite }).catch(error => {
     ElMessage({
       message: error,
       grouping: true,

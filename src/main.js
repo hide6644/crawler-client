@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
-import store from './store'
+import pinia from './store'
 import "./validater"
 
 import ElementPlus from 'element-plus'
@@ -23,8 +23,8 @@ const i18n = createI18n({
 
 const app = createApp(App)
 
+app.use(pinia)
 app.use(router)
-app.use(store)
 app.use(i18n)
 app.use(ElementPlus, {ja})
 

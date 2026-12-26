@@ -1,11 +1,10 @@
 <script setup>
-import { useStore } from 'vuex'
 import { useRouter } from 'vue-router'
 import { Field, Form } from 'vee-validate'
 import { ElMessage } from 'element-plus'
-import { USER_SIGNUP } from '@/store/actions/user'
+import { useUserStore } from '@/store/user'
 
-const store = useStore()
+const userStore = useUserStore()
 const router = useRouter()
 
 const schema = {
@@ -16,7 +15,7 @@ const schema = {
 
 function onSubmit(values) {
   const { username, password, email } = values
-  store.dispatch(USER_SIGNUP, { username, password, email }).then(() => {
+  userStore.signup({ username, password, email }).then(() => {
     router.push('/')
   }).catch(error => {
     ElMessage({

@@ -9,20 +9,22 @@ YOMOU CRAWLERで収集した情報を表示する。
 npm install
 
 # Compiles and hot-reloads for development
+npm run dev
+# (alias)
 npm run serve
 
 # Compiles and minifies for production
 npm run build
 
-# Run your tests
-npm run test
+# Preview production build
+npm run preview
 
-# Lints and fixes files
+# Lints files
 npm run lint
 ```
 
 ### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Configuration Reference](https://vite.dev/config/).
 
 ## License
 YOMOU CRAWLER API is released under version 2.0 of the [Apache License][].
